@@ -1,4 +1,4 @@
-import { useState } from "react";
+import ProfileChooser from "../components/ProfileChooser";
 import {
   LineChart,
   Line,
@@ -8,7 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { tests } from "../data/questions";
 import { Copy, ArrowRight, BookOpen } from "lucide-react";
 import { useApp } from "../store";
@@ -27,58 +27,19 @@ function streak(activity) {
   return count;
 }
 export default function Dashboard() {
-  const { data, event, notify } = useApp(),
-    [name, setName] = useState(""),
-    [email, setEmail] = useState(""),
-    [error, setError] = useState("");
-  if (!data.profile)
+  const { data, notify, selectProfile } = useApp();
+  const [params, setParams] = useSearchParams();
+  const mode = params.get("profile");
+  if (!data.profile || mode === "new" || mode === "switch") {
     return (
-      <div className="wrap section narrow">
-        <Heading tag="Student dashboard" title="Your study space.">
-          Demo sign-in / sign-up. Use any name and email. Progress is saved in
-          this browser on this device.
-        </Heading>
-        <form
-          className="panel formGrid"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!name.trim()) {
-              setError("Please enter your name.");
-              return;
-            }
-            event("Created a student profile", () => ({
-              profile: {
-                name: name.trim(),
-                email: email.trim(),
-                code: "TV-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
-              },
-            }));
-            notify("Welcome to TechVista.");
-          }}
-        >
-          <label>
-            Your name
-            <input
-              required
-              maxLength={80}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
-          <label>
-            Email address
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          {error && <p className="error">{error}</p>}
-          <button className="button">Enter dashboard</button>
-        </form>
-      </div>
+      <ProfileChooser
+        mode={mode}
+        onMode={(value) =>
+          setParams(value ? { profile: value } : {}, { replace: true })
+        }
+      />
     );
+  }
   const studyDays = streak(
     data.activity.filter((a) => /^(Scored|Completed)/.test(a.label)),
   );
@@ -132,6 +93,33 @@ export default function Dashboard() {
       >
         Your learning progress, saved on this device.
       </Heading>
+      <div
+        className="actions profileActions"
+        aria-label="Student profile actions"
+      >
+        <button
+          className="secondary"
+          onClick={() => setParams({ profile: "switch" })}
+        >
+          Switch profile
+        </button>
+        <button
+          className="secondary"
+          onClick={() => setParams({ profile: "new" })}
+        >
+          New profile
+        </button>
+        <button
+          className="secondary"
+          onClick={() => {
+            selectProfile(null);
+            setParams({}, { replace: true });
+            notify("Signed out. Your progress is saved.");
+          }}
+        >
+          Sign out
+        </button>
+      </div>
       <section className="continueCard">
         <div>
           <small>Continue learning</small>
