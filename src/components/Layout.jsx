@@ -37,7 +37,7 @@ const index = [
 export function Brand() {
   return (
     <Link className="brand" to="/">
-      <img src="/brand.svg" alt="" width="35" height="35" />
+      <img src="/brand.svg?v=2" alt="" width="35" height="35" />
       TechVista<span>.</span>
     </Link>
   );
@@ -106,6 +106,20 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="tools">
+            <NavLink className="dashboardLink" to="/dashboard">
+              {data.profile && (
+                <span className="initials" aria-hidden="true">
+                  {data.profile.name
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((word) => word[0])
+                    .join("")
+                    .toUpperCase()}
+                </span>
+              )}
+              My Dashboard
+            </NavLink>
             <button
               aria-label="Search TechVista"
               onClick={() => setModal("Search")}

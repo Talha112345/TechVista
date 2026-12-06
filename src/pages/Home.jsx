@@ -123,7 +123,17 @@ export default function Home() {
                   </span>
                   <ArrowUpRight size={17} />
                 </div>
-                <small>0{i + 1} / SERVICE</small>
+                <small>
+                  {
+                    [
+                      "Daily lessons",
+                      "Watch anytime",
+                      "Download to revise",
+                      "10 questions · Instant results",
+                      "Individual support",
+                    ][i]
+                  }
+                </small>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </Link>

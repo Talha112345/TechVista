@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#174c3b"/><path d="M8 16h31l-6 7h-8l-8 15-3-8 4-7h-6z" fill="#d3f477"/><path d="m30 26 6-2-11 14-4-1z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TechVista — open book and play mark</title>
+  <rect width="64" height="64" rx="16" fill="#123f31"/>
+  <path d="M9 17c8 0 16 2 23 7v28c-7-5-15-8-23-9z" fill="#f4f7e5"/>
+  <path d="M32 24c7-5 15-7 23-7v26c-8 1-16 4-23 9z" fill="#cef477"/>
+  <path d="M26 27a1 1 0 0 1 1.5-.9l14 7.5a1 1 0 0 1 0 1.8l-14 7.5A1 1 0 0 1 26 42z" fill="#123f31"/>
+</svg>

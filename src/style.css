@@ -1245,3 +1245,219 @@ dialog h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Student navigation, quiz feedback and monthly projections share the brand palette. */
+.dashboardLink,
+.initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dashboardLink {
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-weight: 750;
+  font-size: 0.84rem;
+  color: var(--accent);
+  border-radius: 9px;
+}
+.dashboardLink.active,
+.dashboardLink:hover {
+  background: var(--soft);
+}
+.initials {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on);
+  font-size: 0.71rem;
+}
+.continueCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(20px, 3.5vw, 42px);
+  border-radius: 20px;
+  background: #144936;
+  color: #f6faee;
+  margin-bottom: 20px;
+}
+.continueCard small,
+.continueCard p {
+  color: #e0eddb;
+}
+.continueCard h2,
+.revisionCard h2 {
+  margin: 0.3em 0;
+}
+.continueCard .button {
+  background: #d9f483;
+  color: #193626;
+}
+.continueCard > svg {
+  color: #dbf5a6;
+}
+.answerProgress {
+  margin: 18px 0;
+  font-weight: 650;
+}
+.answerProgress progress {
+  width: 100%;
+  height: 9px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--accent);
+}
+progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.mobileQuestions {
+  display: none;
+}
+.quizActions {
+  margin-left: 8px;
+}
+.resultGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+}
+.scorePanel {
+  align-items: center;
+}
+.revisionCard {
+  background: #e1efbe;
+  color: #1f3d29;
+  padding: 26px;
+  border-radius: 18px;
+}
+.revisionCard p,
+.revisionCard small {
+  color: #40593e;
+}
+.revisionCard .button {
+  background: #204a35;
+  color: white;
+}
+.financialKpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.financialKpis span {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+  background: var(--surface);
+  font-weight: 650;
+}
+.financialKpis span:last-child {
+  background: var(--soft);
+}
+.financialKpis b {
+  font-size: clamp(1.3rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+}
+.breakScale {
+  position: relative;
+  padding-top: 10px;
+  margin: -13px 8px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.breakScale:before {
+  content: "";
+  position: absolute;
+  left: var(--position);
+  top: -5px;
+  height: 11px;
+  border-left: 2px solid var(--accent);
+}
+@media (max-width: 1100px) {
+  .desknav {
+    gap: 9px;
+  }
+  .navBook {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .resultGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .dashboardLink {
+    display: none;
+  }
+  .mobileQuestions {
+    display: block;
+    margin: 6px 0 18px;
+  }
+  .examAside h3,
+  .examAside > small,
+  .examAside .numbers {
+    display: none;
+  }
+  .quizActions {
+    display: flex;
+    margin: 12px 0 0;
+  }
+  .continueCard > svg {
+    width: 40px;
+  }
+  .financialKpis {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .financialKpis span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+  }
+  .hero .artbox {
+    height: 135px;
+  }
+  .hero .artCaption {
+    display: none;
+  }
+  .heroCopy {
+    padding-block: 21px;
+  }
+  .service small {
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+}
+.reviewItem {
+  margin: 10px 0;
+}
+.answerWrong,
+.answerKey {
+  border-left: 3px solid;
+  padding: 5px 12px;
+}
+.answerWrong {
+  border-color: #d78156;
+}
+.answerKey {
+  border-color: #40946b;
+  background: var(--soft);
+  color: var(--ink);
+}
