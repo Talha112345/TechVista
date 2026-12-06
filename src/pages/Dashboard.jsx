@@ -8,7 +8,9 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { Copy } from "lucide-react";
+import { Link } from "react-router-dom";
+import { tests } from "../data/questions";
+import { Copy, ArrowRight, BookOpen } from "lucide-react";
 import { useApp } from "../store";
 import { lectures } from "../data/lectures";
 import { pktDate, upcoming } from "../data/schedule";
@@ -80,6 +82,36 @@ export default function Dashboard() {
   const studyDays = streak(
     data.activity.filter((a) => /^(Scored|Completed)/.test(a.label)),
   );
+  const active = tests.find((t) => t.id === data.attempt?.id);
+  const booking = data.bookings
+    .filter((b) => Date.parse(b.date + "T" + b.time + ":00+05:00") > Date.now())
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const next = active
+    ? {
+        title: active.title,
+        detail:
+          active.level +
+          " · " +
+          Object.keys(data.attempt.answers).length +
+          " of " +
+          active.questions.length +
+          " answered",
+        label: "Resume " + active.subject + " test",
+        to: "/tests/" + active.id,
+      }
+    : booking
+      ? {
+          title: "Your free demo class",
+          detail: booking.date + " · " + booking.time + " PKT · " + booking.id,
+          label: "View booking details",
+          to: "#booking-details",
+        }
+      : {
+          title: "Find your next lesson",
+          detail: "Choose your class, then open a subject to start learning.",
+          label: "Explore subjects",
+          to: "/courses",
+        };
   const stats = [
     ["Lectures completed", data.completed.length, lectures.length],
     ["Weekly subjects tried", new Set(data.results.map((r) => r.id)).size, 4],
@@ -100,6 +132,24 @@ export default function Dashboard() {
       >
         Your learning progress, saved on this device.
       </Heading>
+      <section className="continueCard">
+        <div>
+          <small>Continue learning</small>
+          <h2>{next.title}</h2>
+          <p>{next.detail}</p>
+          {booking && !active ? (
+            <a className="button" href={next.to}>
+              {next.label} →
+            </a>
+          ) : (
+            <Link className="button" to={next.to}>
+              {next.label}
+              <ArrowRight size={16} />
+            </Link>
+          )}
+        </div>
+        <BookOpen size={72} aria-hidden="true" />
+      </section>
       <div className="grid">
         {stats.map(([t, n, total]) => (
           <article className="card person" key={t}>
@@ -176,6 +226,11 @@ export default function Dashboard() {
               <small>{pktDate(a.at)}</small>
             </p>
           ))}
+          {booking && (
+            <h3 id="booking-details" tabIndex="-1">
+              Demo bookings
+            </h3>
+          )}
           {data.bookings.map((b) => (
             <p key={b.id}>
               Demo {b.date} · {b.time} PKT · {b.id}

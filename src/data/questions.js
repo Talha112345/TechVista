@@ -1,4 +1,4 @@
-// Each row contains the question, four choices, correct index and feedback.
+// Each row has a question, four choices, the answer index, feedback and an optional revision topic.
 const banks = {
   Physics: [
     [
@@ -9,6 +9,7 @@ const banks = {
       "Pascal",
       1,
       "A newton equals one kilogram metre per second squared.",
+      "Force and acceleration",
     ],
     [
       "A cyclist travels 120 m in 10 s. What is the average speed?",
@@ -18,6 +19,7 @@ const banks = {
       "110 m/s",
       0,
       "Average speed is distance divided by time: 120 ÷ 10 = 12.",
+      "Motion and speed",
     ],
     [
       "Which quantity has direction as well as magnitude?",
@@ -27,6 +29,7 @@ const banks = {
       "Velocity",
       3,
       "Velocity is displacement per unit time and includes direction.",
+      "Motion and speed",
     ],
     [
       "What is the kinetic energy of a 2 kg object moving at 3 m/s?",
@@ -36,6 +39,7 @@ const banks = {
       "18 J",
       2,
       "Using ½mv² gives ½ × 2 × 9 = 9 J.",
+      "Work and energy",
     ],
     [
       "What is the SI unit of electrical resistance?",
@@ -45,6 +49,7 @@ const banks = {
       "Coulomb",
       1,
       "Resistance measures potential difference per unit current, in ohms.",
+      "Electric current",
     ],
     [
       "A 6 Ω resistor carries 2 A. Find the voltage.",
@@ -54,6 +59,7 @@ const banks = {
       "36 V",
       2,
       "Ohm’s law gives V = IR = 2 × 6 = 12 V.",
+      "Electric current",
     ],
     [
       "Which wave can travel through a vacuum?",
@@ -63,6 +69,7 @@ const banks = {
       "Light",
       3,
       "Light is electromagnetic and needs no material medium.",
+      "Waves and frequency",
     ],
     [
       "What is the frequency of a wave with period 0.25 s?",
@@ -72,6 +79,7 @@ const banks = {
       "2 Hz",
       0,
       "Frequency is the reciprocal of period: 1 ÷ 0.25 = 4.",
+      "Waves and frequency",
     ],
     [
       "Which instrument measures current?",
@@ -81,6 +89,7 @@ const banks = {
       "Thermometer",
       1,
       "An ammeter measures current and is connected in series.",
+      "Electric current",
     ],
     [
       "A 5 kg body accelerates at 2 m/s². What is the net force?",
@@ -90,6 +99,7 @@ const banks = {
       "25 N",
       2,
       "Newton’s second law gives F = ma = 5 × 2.",
+      "Force and acceleration",
     ],
   ],
   Chemistry: [
@@ -101,6 +111,7 @@ const banks = {
       "Molecules",
       1,
       "Every atom of an element has the same number of protons.",
+      "Atomic structure",
     ],
     [
       "Which pair represents isotopes?",
@@ -110,6 +121,7 @@ const banks = {
       "Hydrogen and helium",
       0,
       "Isotopes share a proton number and differ in neutron number.",
+      "Atomic structure",
     ],
     [
       "Which bond involves sharing electron pairs?",
@@ -119,6 +131,7 @@ const banks = {
       "Hydrogen",
       2,
       "A covalent bond consists of shared electron density between atoms.",
+      "Chemical bonding",
     ],
     [
       "At 25 °C, neutral pure water has which pH?",
@@ -128,6 +141,7 @@ const banks = {
       "7",
       3,
       "Equal hydrogen and hydroxide ion concentrations give pH 7 at 25 °C.",
+      "Acids and bases",
     ],
     [
       "Which gas is produced when zinc reacts with dilute HCl?",
@@ -137,6 +151,7 @@ const banks = {
       "Nitrogen",
       1,
       "Zn + 2HCl produces ZnCl₂ and H₂.",
+      null,
     ],
     [
       "What is the approximate molar mass of CO₂?",
@@ -146,6 +161,7 @@ const banks = {
       "16 g/mol",
       2,
       "Carbon contributes 12 and two oxygens contribute 32, totalling 44.",
+      "Molar mass",
     ],
     [
       "Which element is a noble gas?",
@@ -155,6 +171,7 @@ const banks = {
       "Sodium",
       0,
       "Neon belongs to group 18 and has a full outer shell.",
+      "The periodic table",
     ],
     [
       "What does a catalyst lower?",
@@ -164,6 +181,7 @@ const banks = {
       "Activation energy",
       3,
       "A catalyst provides an alternative pathway with lower activation energy.",
+      "Reaction rates",
     ],
     [
       "Which particle carries a negative charge?",
@@ -173,6 +191,7 @@ const banks = {
       "Alpha particle",
       1,
       "An electron carries one negative elementary charge.",
+      "Atomic structure",
     ],
     [
       "Which separation method recovers dissolved salt by removing water?",
@@ -182,6 +201,7 @@ const banks = {
       "Magnetic separation",
       2,
       "Water evaporates and leaves the nonvolatile salt behind.",
+      null,
     ],
   ],
   Biology: [
@@ -193,6 +213,7 @@ const banks = {
       "Nucleus",
       0,
       "Ribosomes translate messenger RNA into polypeptides.",
+      "Cell structure",
     ],
     [
       "Which molecule carries inherited information in human cells?",
@@ -202,6 +223,7 @@ const banks = {
       "Glucose",
       1,
       "DNA stores genetic instructions in its base sequence.",
+      "Inheritance",
     ],
     [
       "Which gas do plants take in for photosynthesis?",
@@ -211,6 +233,7 @@ const banks = {
       "Helium",
       2,
       "Carbon dioxide supplies carbon for carbohydrate synthesis.",
+      "Photosynthesis",
     ],
     [
       "Where is chlorophyll located in plant cells?",
@@ -220,6 +243,7 @@ const banks = {
       "Chloroplast",
       3,
       "Chlorophyll is embedded in chloroplast thylakoid membranes.",
+      "Photosynthesis",
     ],
     [
       "Which blood cells mainly transport oxygen?",
@@ -229,6 +253,7 @@ const banks = {
       "Stem cells",
       0,
       "Haemoglobin in red blood cells binds and transports oxygen.",
+      "Gas exchange",
     ],
     [
       "Which tissue transports water from roots to leaves?",
@@ -238,6 +263,7 @@ const banks = {
       "Cortex",
       1,
       "Water moves up the plant through xylem vessels.",
+      null,
     ],
     [
       "Which process forms gametes in humans?",
@@ -247,6 +273,7 @@ const banks = {
       "Binary fission",
       2,
       "Meiosis halves the chromosome number to produce haploid cells.",
+      "Cell division",
     ],
     [
       "Which base pairs with adenine in DNA?",
@@ -256,6 +283,7 @@ const banks = {
       "Thymine",
       3,
       "DNA pairs adenine with thymine and guanine with cytosine.",
+      "Inheritance",
     ],
     [
       "Which structure controls exchange across the cell boundary?",
@@ -265,6 +293,7 @@ const banks = {
       "Chromosome",
       0,
       "The selectively permeable membrane regulates entry and exit.",
+      "Cell structure",
     ],
     [
       "What is the functional unit of a kidney?",
@@ -274,6 +303,7 @@ const banks = {
       "Villus",
       1,
       "Nephrons filter blood and modify filtrate to produce urine.",
+      null,
     ],
   ],
   "Computer Science": [
@@ -285,6 +315,7 @@ const banks = {
       "1110",
       1,
       "The 8 and 2 positions are set, so 1010₂ equals 10.",
+      "Binary numbers",
     ],
     [
       "How many bits form one byte?",
@@ -294,6 +325,7 @@ const banks = {
       "16",
       2,
       "A byte consists of eight binary digits.",
+      "Data representation",
     ],
     [
       "Which memory normally loses its contents when power is removed?",
@@ -303,6 +335,7 @@ const banks = {
       "RAM",
       3,
       "Ordinary main RAM is volatile and needs power to retain data.",
+      null,
     ],
     [
       "Which gate outputs true only when both inputs are true?",
@@ -312,6 +345,7 @@ const banks = {
       "XOR",
       0,
       "AND requires every input to be true.",
+      "Boolean logic",
     ],
     [
       "What is an algorithm?",
@@ -321,6 +355,7 @@ const banks = {
       "A network cable",
       1,
       "An algorithm specifies unambiguous steps that terminate.",
+      "Algorithms",
     ],
     [
       "Binary search requires what property of an array?",
@@ -330,6 +365,7 @@ const banks = {
       "Only integers",
       2,
       "Sorted order allows each comparison to discard half the search range.",
+      "Searching",
     ],
     [
       "Which structure follows first in, first out?",
@@ -339,6 +375,7 @@ const banks = {
       "Queue",
       3,
       "A queue removes the earliest enqueued item first.",
+      null,
     ],
     [
       "What does a loop do?",
@@ -348,6 +385,7 @@ const banks = {
       "Defines a network address",
       0,
       "A loop repeats a block a specified number of times or while a condition holds.",
+      "Algorithms",
     ],
     [
       "Which device connects different IP networks?",
@@ -357,6 +395,7 @@ const banks = {
       "Scanner",
       1,
       "A router forwards packets between networks using routing information.",
+      "Network basics",
     ],
     [
       "Which representation uses sixteen symbols?",
@@ -366,6 +405,7 @@ const banks = {
       "Decimal",
       2,
       "Hexadecimal uses 0–9 and A–F to represent sixteen values.",
+      "Data representation",
     ],
   ],
 };
@@ -379,7 +419,8 @@ export const tests = Object.entries(banks).map(([subject, rows], i) => ({
     "Logic, data & algorithms",
   ][i],
   subject,
-  questions: rows.map(([prompt, a, b, c, d, answer, why]) => ({
+  questions: rows.map(([prompt, a, b, c, d, answer, why, topic]) => ({
+    topic,
     prompt,
     choices: [a, b, c, d],
     answer,

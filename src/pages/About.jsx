@@ -112,6 +112,20 @@ export default function About() {
       <section>
         <span className="eyebrow">05 / Unit economics</span>
         <h2>Financial Plan</h2>
+        <p>Monthly projection at {students} full-fee students.</p>
+        <div className="financialKpis" aria-live="polite">
+          {[
+            ["Monthly income", income],
+            ["Monthly expenses", expenses],
+            [profit < 0 ? "Monthly loss" : "Monthly profit", Math.abs(profit)],
+          ].map(([k, v]) => (
+            <span key={k}>
+              {k}
+              <b>{money(v)}</b>
+            </span>
+          ))}
+        </div>
+
         <div className="split">
           <article className="panel">
             <h3>Starting cost · Rs. 150,000</h3>
@@ -161,6 +175,12 @@ export default function About() {
                 onChange={(e) => setStudents(+e.target.value)}
               />
             </label>
+            <div
+              className="breakScale"
+              style={{ "--position": ((be - 10) / 490) * 100 + "%" }}
+            >
+              <span>Break-even · {be} students</span>
+            </div>
             <label>
               Fee per student · {money(fee)}
               <input
@@ -177,18 +197,6 @@ export default function About() {
               Model assumes fixed monthly expenses for teachers, internet and
               marketing. Revenue uses the full monthly fee.
             </p>
-            <div className="summary" aria-live="polite">
-              {[
-                ["Income", income],
-                ["Expenses", expenses],
-                [profit < 0 ? "Loss" : "Profit", Math.abs(profit)],
-              ].map(([k, v]) => (
-                <span key={k}>
-                  {k}
-                  <b>{money(v)}</b>
-                </span>
-              ))}
-            </div>
             <p className="notice">
               {profit < 0
                 ? "Below break-even"
