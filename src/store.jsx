@@ -1,40 +1,70 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  Fragment,
+} from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { gradeAttempt } from "./data/questions";
+import {
+  getSnapshot,
+  subscribe,
+  updateProfiles,
+  currentStudent,
+  createStudent,
+  emailKey,
+} from "./profileStorage";
 const Context = createContext(null);
-const empty = {
-  theme: "light",
-  profile: null,
-  results: [],
-  completed: [],
-  bookings: [],
-  requests: [],
-  activity: [],
-  attempt: null,
-};
-function read() {
-  try {
-    return {
-      ...empty,
-      ...JSON.parse(localStorage.getItem("techvista-v1") || "{}"),
-    };
-  } catch {
-    return empty;
-  }
-}
 export function Provider({ children }) {
-  const [data, setData] = useState(read),
-    [message, notify] = useState("");
+  const state = useSyncExternalStore(subscribe, getSnapshot);
+  const [message, notify] = useState("");
+  const data = { ...currentStudent(state), theme: state.theme };
+  const profiles = Object.values(state.students).map(
+    (student) => student.profile,
+  );
+  function update(change) {
+    if (!updateProfiles(change))
+      notify("Browser storage is unavailable. Changes last for this visit.");
+  }
+  function setData(change) {
+    update((current) => {
+      if (current.active !== state.active) return current;
+      const { theme, ...student } = change({
+        ...currentStudent(current),
+        theme: current.theme,
+      });
+      return current.active
+        ? {
+            ...current,
+            theme,
+            students: { ...current.students, [current.active]: student },
+          }
+        : { ...current, theme, guest: student };
+    });
+  }
+  function addProfile(name, email) {
+    const code = "TV-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+    let added = false;
+    update((current) => {
+      const next = createStudent(current, name, email, code);
+      added = next !== current;
+      return next;
+    });
+    return added;
+  }
+  function selectProfile(email) {
+    const id = email ? emailKey(email) : null;
+    update((current) =>
+      id && !Object.hasOwn(current.students, id)
+        ? current
+        : { ...current, active: id },
+    );
+  }
   useEffect(() => {
-    document.documentElement.dataset.theme = data.theme;
-    try {
-      localStorage.setItem("techvista-v1", JSON.stringify(data));
-    } catch {
-      notify(
-        "Browser storage is full or unavailable. Changes last for this visit.",
-      );
-    }
-  }, [data]);
+    document.documentElement.dataset.theme = state.theme;
+  }, [state.theme]);
   useEffect(() => {
     if (message) {
       const t = setTimeout(() => notify(""), 3200);
@@ -68,8 +98,18 @@ export function Provider({ children }) {
     }));
   }
   return (
-    <Context.Provider value={{ data, setData, event, notify }}>
-      {children}
+    <Context.Provider
+      value={{
+        data,
+        setData,
+        event,
+        notify,
+        profiles,
+        addProfile,
+        selectProfile,
+      }}
+    >
+      <Fragment key={state.active || "guest"}>{children}</Fragment>
       <div className={"toast " + (message ? "show" : "")} role="status">
         {message}
       </div>

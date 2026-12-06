@@ -1461,3 +1461,24 @@ progress::-moz-progress-bar {
   background: var(--soft);
   color: var(--ink);
 }
+
+.profileActions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+.profileList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.profileList button {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+.profileList small {
+  overflow-wrap: anywhere;
+}
